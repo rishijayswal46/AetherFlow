@@ -1,0 +1,120 @@
+/* Custom styles for AetherFlow */
+
+/* Root theme colors matching React app exactly */
+:root {
+  --color-bg-primary: #11131c;
+  --color-card-bg: rgba(25, 27, 37, 0.4);
+  --color-accent-blue: #0052ff;
+  --color-accent-pink: #ffb4ab;
+  --color-text-muted: #c3c5d9;
+}
+
+/* Void theme active state overrides */
+body.void-active {
+  background-color: #0c0813 !important;
+  --color-bg-primary: #0c0813;
+  --color-card-bg: rgba(22, 12, 36, 0.45);
+  --color-accent-blue: #9c27b0;
+  --color-accent-pink: #ff5252;
+}
+
+/* Glassmorphism styling */
+.glass-card {
+  background: rgba(25, 27, 37, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(67, 70, 86, 0.25);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(183, 196, 255, 0.35);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+body.void-active .glass-card {
+  background: rgba(22, 12, 36, 0.45);
+  border-color: rgba(156, 39, 176, 0.2);
+}
+
+body.void-active .glass-card:hover {
+  border-color: rgba(255, 82, 82, 0.35);
+  box-shadow: 0 10px 30px rgba(156, 39, 176, 0.15);
+}
+
+/* Heatmap level background colors */
+.level-0 {
+  background: rgba(40, 41, 52, 0.25);
+  border: 1px solid rgba(67, 70, 86, 0.15);
+}
+
+.level-1 {
+  background: rgba(0, 165, 114, 0.25);
+  border: 1px solid rgba(0, 165, 114, 0.35);
+}
+
+.level-2 {
+  background: rgba(0, 165, 114, 0.7);
+  border: 1px solid rgba(0, 165, 114, 0.85);
+}
+
+.level-3 {
+  background: #0052ff;
+  border: 1px solid #739eff;
+  box-shadow: 0 0 10px rgba(0, 82, 255, 0.3);
+}
+
+body.void-active .level-3 {
+  background: #9c27b0;
+  border-color: #e040fb;
+  box-shadow: 0 0 10px rgba(156, 39, 176, 0.4);
+}
+
+/* Base custom font configurations */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace, ui-monospace;
+}
+
+/* Responsive grid layout adjustments for the aspect-ratio blocks */
+.heatmap-cell {
+  aspect-ratio: 1 / 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(67, 70, 86, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 196, 255, 0.4);
+}
